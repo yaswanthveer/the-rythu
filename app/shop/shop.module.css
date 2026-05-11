@@ -1,0 +1,701 @@
+.shopContainer {
+  padding: 120px 40px 80px;
+  background-color: var(--bg);
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.shopGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.shopHeader {
+  margin-bottom: 48px;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+@media (max-width: 768px) {
+  .shopHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+}
+
+.shopHeader h1 {
+  font-size: clamp(3rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.shopHeader h1 em {
+  font-style: normal;
+  color: var(--mango);
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+}
+
+.tab {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--mango);
+}
+
+.tab:hover {
+  color: var(--text-primary);
+}
+
+.mangoList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mangoItem {
+  display: flex;
+  background: var(--bg);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  gap: 40px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  align-items: flex-start; /* Better for variable height content */
+}
+
+@media (max-width: 768px) {
+  .mangoItem {
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.mangoItem:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+
+.mangoImage {
+  width: 160px;
+  height: 160px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mangoImage svg {
+  width: 80px;
+  height: 80px;
+  color: var(--mango-deep);
+}
+
+.mangoDetails {
+  flex: 1;
+}
+
+.mangoDetails h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.mangoDetails p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.mangoActions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.quantitySelect {
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: border-color 0.3s;
+}
+
+.quantitySelect:focus {
+  border-color: var(--mango);
+}
+
+.priceDisplay {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.priceAmount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.priceAmount span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.priceUnit {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.addBtn {
+  padding: 14px 28px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.addBtn:hover {
+  background: var(--mango);
+  color: var(--text-primary);
+  transform: scale(1.02);
+}
+
+.cartSidebar {
+  background: var(--bg-secondary);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.cartSidebar h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.cartItem {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  align-items: flex-start;
+}
+
+.cartItemName {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cartItemVariant {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.cartItemRemove {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: color 0.3s;
+}
+
+.cartItemRemove:hover {
+  color: #FF3B30; /* Apple Red */
+}
+
+.cartTotal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.checkoutBtn {
+  width: 100%;
+  padding: 16px;
+  background: var(--mango);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 32px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.checkoutBtn:hover {
+  background: var(--mango-deep);
+  transform: scale(1.02);
+}
+
+/* Booking Form */
+.bookingContainer {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--bg);
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.bookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.inputField {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  color: var(--text-primary);
+  transition: border-color 0.3s;
+}
+
+.inputField:focus {
+  border-color: var(--mango);
+}
+
+/* Tracking Page */
+.trackContainer {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.trackInputGroup {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 48px;
+}
+
+.trackInputGroup input {
+  flex: 1;
+}
+
+.statusCard {
+  background: var(--bg);
+  padding: 48px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.statusCard h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.statusStep {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  opacity: 0.4;
+  transition: opacity 0.5s;
+  position: relative;
+}
+
+.statusStep::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 30px;
+  bottom: -30px;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.statusStep:last-child::after {
+  display: none;
+}
+
+.statusStep.active, .statusStep.completed {
+  opacity: 1;
+}
+
+.statusStep.completed::after {
+  background: var(--mango);
+}
+
+.statusDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  margin-top: 4px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.5s;
+}
+
+.statusStep.completed .statusDot {
+  background: var(--mango);
+  border-color: var(--mango);
+}
+
+.statusStep.active .statusDot {
+  border-width: 4px;
+  border-color: var(--mango);
+}
+
+.statusContent h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.statusContent p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 40px;
+}
+
+.modalContent {
+  background: var(--bg);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.closeModal {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.closeModal:hover {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modalImage {
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
+
+.modalImage svg {
+  width: 160px;
+  height: 160px;
+  color: var(--mango-deep);
+}
+
+.modalInfo {
+  padding: 48px;
+}
+
+.modalInfo h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modalInfo .origin {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.modalSection {
+  margin-bottom: 32px;
+}
+
+.modalSection h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.modalSection p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.nutritionGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.nutritionItem {
+  background: var(--bg-secondary);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.nutritionItem .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nutritionItem .label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .shopGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .cartSidebar {
+    position: static;
+    margin-top: 24px;
+  }
+  
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .shopContainer {
+    padding: 100px 24px 60px;
+  }
+  
+  .shopHeader h1 {
+    font-size: 2.5rem;
+  }
+
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .mangoImage {
+    width: 100%;
+    height: 240px;
+  }
+  
+  .mangoActions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .quantitySelect, .addBtn {
+    width: 100%;
+  }
+  
+  .trackInputGroup {
+    flex-direction: column;
+  }
+  
+  .modalOverlay {
+    padding: 16px;
+  }
+  
+  .modalImage {
+    padding: 20px;
+    height: 300px;
+  }
+  
+  .modalInfo {
+    padding: 24px;
+  }
+  
+  .nutritionGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bookingContainer {
+    padding: 32px 20px;
+  }
+  
+  .statusCard {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shopContainer {
+    padding: 80px 16px 40px;
+  }
+
+  .shopHeader h1 {
+    font-size: 2rem;
+  }
+
+  .mangoImage {
+    height: 200px;
+  }
+
+  .nutritionGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .nutritionItem {
+    padding: 12px 8px;
+  }
+
+  .statusStep {
+    gap: 16px;
+  }
+}
